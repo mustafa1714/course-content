@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كورس Python التفاعلي للمبتدئين</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #ffffff;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, rgba(0,212,170,0.1) 0%, rgba(0,123,255,0.1) 100%);
+            border-radius: 24px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0,212,170,0.05) 0%, transparent 70%);
+            animation: pulse 6s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .python-logo {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #00d4aa 0%, #007bff 50%, #6c5ce7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 22px;
+            color: #a0aec0;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .hero .tagline {
+            font-size: 18px;
+            color: #718096;
+            font-weight: 400;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d4aa, #007bff);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 14px;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0,212,170,0.3);
+        }
+
+        /* Section Styling */
+        .section {
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border-color: rgba(0,212,170,0.2);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .section-icon {
+            font-size: 32px;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(0,212,170,0.2), rgba(0,123,255,0.2));
+            border-radius: 16px;
+            border: 1px solid rgba(0,212,170,0.3);
+        }
+
+        .section h2 {
+            font-size: 26px;
+            font-weight: 800;
+            color: #00d4aa;
+        }
+
+        /* Requirements Grid */
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .req-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .req-card:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(0,212,170,0.3);
+        }
+
+        .req-card .icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .req-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .req-card p {
+            font-size: 14px;
+            color: #a0aec0;
+            line-height: 1.6;
+        }
+
+        /* Tools Table */
+        .tools-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .tools-table th {
+            background: linear-gradient(135deg, rgba(0,212,170,0.3), rgba(0,123,255,0.3));
+            padding: 16px;
+            text-align: right;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .tools-table td {
+            padding: 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 14px;
+        }
+
+        .tools-table tr:nth-child(even) {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .tools-table tr:hover {
+            background: rgba(0,212,170,0.05);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 25px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00d4aa, #007bff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #a0aec0;
+            margin-top: 5px;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, rgba(0,212,170,0.1), rgba(0,123,255,0.1));
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(0,212,170,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #00d4aa, #007bff);
+        }
+
+        .project-card .emoji {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .project-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .project-card p {
+            font-size: 13px;
+            color: #a0aec0;
+            line-height: 1.6;
+        }
+
+        /* Checklist */
+        .checklist {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .checklist li {
+            padding: 12px 0;
+            padding-right: 35px;
+            position: relative;
+            font-size: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .checklist li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: #00d4aa;
+            font-weight: 900;
+            font-size: 18px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(0,212,170,0.15), rgba(0,123,255,0.15));
+            border-radius: 24px;
+            padding: 50px 40px;
+            text-align: center;
+            border: 2px solid rgba(0,212,170,0.3);
+            margin-top: 40px;
+        }
+
+        .cta-section h2 {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #00d4aa, #007bff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            color: #a0aec0;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d4aa, #007bff);
+            color: white;
+            padding: 16px 50px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(0,212,170,0.4);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,212,170,0.5);
+        }
+
+        /* Registration Form */
+        .reg-form {
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+            padding: 35px;
+            margin-top: 30px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .reg-form h3 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #00d4aa;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-field {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .form-field label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #00d4aa;
+            margin-bottom: 8px;
+        }
+
+        .form-field .placeholder {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .footer .quote {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        /* Not Required */
+        .not-required {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .not-required h4 {
+            color: #ef4444;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .not-required ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .not-required li {
+            padding: 5px 0;
+            color: #a0aec0;
+            font-size: 14px;
+        }
+
+        .not-required li::before {
+            content: '✕';
+            color: #ef4444;
+            margin-left: 10px;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            .section {
+                background: white;
+                border: 1px solid #ddd;
+                page-break-inside: avoid;
+            }
+            .hero {
+                background: white;
+                border: 2px solid #00d4aa;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 28px; }
+            .stats-bar { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .section { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-content">
+                <div class="python-logo">🐍</div>
+                <h1>كورس Python التفاعلي للمبتدئين</h1>
+                <p class="subtitle">للطلاب من 13 سنة فما فوق — من الصفر للمشاريع الحقيقية</p>
+                <p class="tagline">تعلّم البرمجة بأسلوب عملي 100% — لا نظريات، فقط كود يعمل</p>
+                <div class="badge">🚀 انطلق من الصفر</div>
+            </div>
+        </div>
+
+        <!-- Target Audience -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">🎯</div>
+                <h2>هل هذا الكورس لك؟</h2>
+            </div>
+            <p style="font-size: 17px; color: #cbd5e0; line-height: 2;">
+                إذا كنت طالباً في <strong style="color: #00d4aa;">الصف الثامن</strong> (أو أكبر) و<strong style="color: #00d4aa;">لم تبرمج يوماً</strong> — 
+                هذا الكورس صُمم لك بالضبط. لا نفترض أي خبرة سابقة. نبدأ من السؤال البسيط: 
+                <em style="color: #007bff;">"لماذا نبرمج؟"</em> ونصل بك لبناء برامج حقيقية تعمل على جهازك.
+            </p>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number">8</div>
+                <div class="stat-label">أسابيع تدريب مكثف</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">16</div>
+                <div class="stat-label">جلسة عملية</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">2</div>
+                <div class="stat-label">ساعة في كل جلسة</div>
+            </div>
+        </div>
+
+        <!-- Requirements -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">📋</div>
+                <h2>المتطلبات الأساسية من المتدرب</h2>
+            </div>
+            <p style="color: #a0aec0; margin-bottom: 20px;">
+                قبل الانضمام، تأكد أنك تستطيع القيام بالمهام التالية بثقة:
+            </p>
+            <div class="requirements-grid">
+                <div class="req-card">
+                    <div class="icon">💻</div>
+                    <h4>التعامل مع الكمبيوتر</h4>
+                    <p>فتح البرامج، التنقل بين المجلدات، إنشاء وحذف الملفات، استخدام لوحة المفاتيح بثقة</p>
+                </div>
+                <div class="req-card">
+                    <div class="icon">🔍</div>
+                    <h4>البحث على الإنترنت</h4>
+                    <p>استخدام Google أو أي محرك بحث، فتح المواقع، تحميل الملفات من الإنترنت</p>
+                </div>
+                <div class="req-card">
+                    <div class="icon">⬇️</div>
+                    <h4>تثبيت البرامج</h4>
+                    <p>تحميل ملف التثبيت وتشغيله وإكمال خطوات التثبيت بنفسك دون مساعدة</p>
+                </div>
+                <div class="req-card">
+                    <div class="icon">📝</div>
+                    <h4>اللغة العربية</h4>
+                    <p>القراءة والكتابة باللغة العربية الفصحى (المحتوى بالكامل بالعربية)</p>
+                </div>
+                <div class="req-card">
+                    <div class="icon">🔤</div>
+                    <h4>الإنجليزية الأساسية</h4>
+                    <p>قراءة الأحرف اللاتينية والأرقام (لأن لغة البرمجة تعتمد على الإنجليزية)</p>
+                </div>
+                <div class="req-card">
+                    <div class="icon">🧠</div>
+                    <h4>الحماس والاستعداد</h4>
+                    <p>الرغبة في التعلم، الصبر مع الأخطاء، والالتزام بحضور الجلسات</p>
+                </div>
+            </div>
+
+            <div class="not-required">
+                <h4>⚠️ لا يلزم — نبدأ من الصفر</h4>
+                <ul>
+                    <li>خبرة برمجية سابقة</li>
+                    <li>معرفة الرياضيات المتقدمة</li>
+                    <li>لغة إنجليزية قوية</li>
+                    <li>جهاز حديث أو مواصفات عالية</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Tools -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">🛠️</div>
+                <h2>ما تحتاجه قبل أول جلسة</h2>
+            </div>
+            <table class="tools-table">
+                <thead>
+                    <tr>
+                        <th>الأداة</th>
+                        <th>الوظيفة</th>
+                        <th>كيف تحصل عليها</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>💻 حاسوب شخصي</strong><br><span style="color: #718096;">Windows / Mac / Linux</span></td>
+                        <td>تشغيل البرامج والتطبيق العملي</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td><strong>📝 VS Code</strong></td>
+                        <td>محرر الأكواد الرئيسي</td>
+                        <td>تحميل مجاني من <a href="https://code.visualstudio.com" style="color: #00d4aa;">code.visualstudio.com</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>🐍 Python 3</strong></td>
+                        <td>لغة البرمجة نفسها</td>
+                        <td>تحميل مجاني من <a href="https://python.org" style="color: #00d4aa;">python.org</a></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div style="margin-top: 20px; padding: 20px; background: rgba(0,212,170,0.1); border-radius: 12px; border-right: 4px solid #00d4aa;">
+                <p style="color: #cbd5e0; font-size: 15px;">
+                    💡 <strong style="color: #00d4aa;">تلميح:</strong> سنثبّت الأدوات معاً في الجلسة الأولى — لكن إذا استطعت تثبيتها بنفسك مسبقاً، ستبدأ أسرع!
+                </p>
+            </div>
+        </div>
+
+        <!-- Projects -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">🚀</div>
+                <h2>ماذا ستبني في هذا الكورس؟</h2>
+            </div>
+            <p style="color: #a0aec0; margin-bottom: 20px;">
+                خلال 8 أسابيع، ستنتقل من <code style="background: rgba(0,212,170,0.2); padding: 4px 10px; border-radius: 6px; color: #00d4aa;">print("Hello, World!")</code> إلى بناء:
+            </p>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="emoji">🎮</div>
+                    <h4>لعبة تخمين الرقم</h4>
+                    <p>مع نظام نقاط، مستويات صعوبة، وعدد محاولات محدود — كلها برمجة خالصة</p>
+                </div>
+                <div class="project-card">
+                    <div class="emoji">📋</div>
+                    <h4>قائمة مهام تفاعلية</h4>
+                    <p>To-Do List كاملة بإضافة وحذف وتعديل المهام، تعمل من Terminal</p>
+                </div>
+                <div class="project-card">
+                    <div class="emoji">📚</div>
+                    <h4>نظام إدارة الطلاب</h4>
+                    <p>حفظ بيانات الطلاب والدرجات وحساب المعدلات باستخدام القواميس</p>
+                </div>
+                <div class="project-card">
+                    <div class="emoji">📁</div>
+                    <h4>منظّم ملفات ذكي</h4>
+                    <p>ينظم "مجلد التنزيلات" تلقائياً حسب نوع الملف مع تقرير كامل</p>
+                </div>
+                <div class="project-card">
+                    <div class="emoji">🌐</div>
+                    <h4>جامع بيانات من المواقع</h4>
+                    <p>Web Scraping لجمع أسعار المنتجات والعروض من المتاجر الإلكترونية</p>
+                </div>
+                <div class="project-card">
+                    <div class="emoji">📺</div>
+                    <h4>برنامج تحميل الفيديوهات</h4>
+                    <p>من YouTube بجودة selectable وإدارة قوائم التشغيل</p>
+                </div>
+                <div class="project-card">
+                    <div class="emoji">🔐</div>
+                    <h4>لوحة إدارة كاملة</h4>
+                    <p>بتسجيل دخول، صلاحيات Admin/User، وحماية بـ Hash</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- What We Won't Cover -->
+        <!-- <div class="section">
+            <div class="section-header">
+                <div class="section-icon">❌</div>
+                <h2>ما لن نغطيه — نركز على الأساسيات العملية</h2>
+            </div>
+            <ul class="checklist" style="color: #a0aec0;">
+                <li style="color: #ef4444;"><span style="text-decoration: line-through;">برمجة كائنية (OOP)</span> — نركز على البرمجة الإجرائية العملية</li>
+                <li style="color: #ef4444;"><span style="text-decoration: line-through;">تطوير مواقع الويب (Flask/Django)</span> — نبني تطبيقات سطح مكتب حقيقية</li>
+                <li style="color: #ef4444;"><span style="text-decoration: line-through;">نظريات معقدة</span> — كل دقيقة تُقضى في كتابة كود يعمل</li>
+            </ul>
+        </div> -->
+
+        <!-- Outcomes -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">🎓</div>
+                <h2>مخرجات الكورس — ماذا ستصبح قادراً على فعله؟</h2>
+            </div>
+            <ul class="checklist">
+                <li>كتابة برامج Python كاملة بمفردك من الفكرة للتنفيذ</li>
+                <li>حل المشكلات البرمجية باستخدام المتغيرات، الشروط، والحلقات</li>
+                <li>التعامل مع الملفات والمجلدات برمجياً (قراءة، كتابة، تنظيم)</li>
+                <li>جلب البيانات من الإنترنت وتحليلها باستخدام APIs</li>
+                <li>بناء قواعد بيانات بسيطة مع تسجيل دخول وصلاحيات</li>
+                <li>البحث عن الحلول بنفسك والاعتماد على المصادر الإنجليزية</li>
+            </ul>
+        </div>
+
+        <!-- Pricing -->
+        <!-- <div class="section" style="text-align: center;">
+            <div class="section-header" style="justify-content: center;">
+                <div class="section-icon">💎</div>
+                <h2>الاستثمار</h2>
+            </div>
+            <div style="padding: 30px;">
+                <div style="font-size: 72px; font-weight: 900; background: linear-gradient(135deg, #00d4aa, #007bff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                    مجاني
+                </div>
+                <p style="font-size: 20px; color: #a0aec0; margin-top: 15px;">
+                    التعليم حق للجميع — لا رسوم، لا اشتراكات
+                </p>
+            </div>
+        </div> -->
+
+        <!-- Registration -->
+        <!-- <div class="cta-section">
+            <h2>📝 سجّل الآن — مقاعد محدودة</h2>
+            <p>أرسل رسالة تحتوي على المعلومات التالية:</p>
+
+            <div class="reg-form">
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label>👤 الاسم الكامل</label>
+                        <span class="placeholder">اكتب اسمك الثلاثي</span>
+                    </div>
+                    <div class="form-field">
+                        <label>🎂 العمر</label>
+                        <span class="placeholder">مثال: 14 سنة</span>
+                    </div>
+                    <div class="form-field">
+                        <label>💻 نوع الجهاز</label>
+                        <span class="placeholder">Windows / Mac / Linux</span>
+                    </div>
+                    <div class="form-field">
+                        <label>⚙️ التثبيت المسبق</label>
+                        <span class="placeholder">هل ثبّت VS Code وPython من قبل؟</span>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#" class="cta-button">ابدأ رحلتك البرمجية الآن 🚀</a> -->
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p class="quote">"كل مبرمج محترف بدأ بخطوة واحدة — اجعلها خطوتك."</p>
+            <p>🐍 كورس Python التفاعلي للمبتدئين | يونيو 2026</p>
+        </div>
+
+    </div>
+</body>
+</html>
